@@ -164,12 +164,12 @@ const DATA = {
       img: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=75',
     },
     {
-      title: 'Real Madrid se corona campeón de La Liga con jornada de antelación',
-      desc: 'Los merengues aseguran su trigésimo sexto título liguero tras la derrota del Barça ante el Getafe en el Estadio Coliseum.',
-      cat: 'Fútbol Internacional',
+      title: 'UCL: Bayern Múnich vs PSG, el partidazo del siglo en Champions League',
+      desc: 'En un duelo de titanes que mantuvo al mundo en vilo, Bayern Múnich y Paris Saint-Germain protagonizaron uno de los mejores partidos en la historia de la UEFA Champions League, con goles, emociones y un desenlace histórico.',
+      cat: 'UEFA Champions League',
       icon: 'fa-trophy',
-      date: '20 Abr 2026',
-      img: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=75',
+      date: '29 Abr 2026',
+      img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600&q=75',
     },
     {
       title: 'NBA Playoffs: Thunder elimina a Denver y avanza a semifinales del Oeste',
@@ -324,8 +324,9 @@ function renderGrid(containerId, items) {
 // Load user-submitted news from localStorage
 function loadUserNews() {
   const saved = JSON.parse(localStorage.getItem('xela_news') || '[]');
-  const grid = document.getElementById('xelaGrid');
   saved.forEach(item => {
+    const gridId = item.section === 'farandula' ? 'farandulaGrid' : item.section === 'deportes' ? 'deportesGrid' : 'xelaGrid';
+    const grid = document.getElementById(gridId);
     const card = buildCard({ ...item, icon: 'fa-user-edit', date: item.date });
     grid.prepend(card);
   });
@@ -335,6 +336,100 @@ renderGrid('xelaGrid', DATA.xela);
 renderGrid('farandulaGrid', DATA.farandula);
 renderGrid('deportesGrid', DATA.deportes);
 loadUserNews();
+
+// ── CAPACITACIONES ──
+(function initCapacitaciones() {
+  const articulo = {
+    titulo: 'El Nuevo Paradigma en la Producción de Contenidos Periodísticos',
+    autores: 'Esdras García y Lisbeth Tzic',
+    fecha: '29 Abr 2026',
+    img: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80',
+    contenido: [
+      {
+        tipo: 'intro',
+        texto: 'En un mundo informativo cada vez más dinámico y competitivo, la adopción de nuevas tecnologías se ha vuelto una necesidad imperativa para los comunicadores. Recientemente, en la Universidad Mesoamericana se llevó a cabo una jornada de capacitación enfocada en dos herramientas que están transformando el ejercicio periodístico: <strong>Google Trends</strong> y la inteligencia artificial <strong>Google Gemini</strong>.',
+      },
+      {
+        tipo: 'subtitulo',
+        texto: 'Google Trends: El algoritmo de la audiencia en tiempo real',
+      },
+      {
+        tipo: 'parrafo',
+        texto: 'La conferencista destacó a Google Trends como un recurso fundamental para identificar tendencias globales y locales. Esta plataforma permite a los periodistas dejar de adivinar qué le interesa al público para pasar a un análisis basado en datos estadísticos, pudiendo así crear contenido que las personas están buscando.',
+      },
+      {
+        tipo: 'parrafo',
+        texto: 'Durante la sesión, se exploraron las tres secciones clave de la herramienta:',
+      },
+      {
+        tipo: 'lista',
+        items: [
+          '<strong>Página Principal:</strong> Un punto de partida para escribir palabras clave y eventos internacionales mediante gráficos de popularidad. Como recomendación, debemos ser específicos. Ejemplo: <em>"Guerra entre EE.UU e Irán en el estrecho de Ormuz"</em>.',
+          '<strong>Sección "Explorar":</strong> Un espacio de análisis profundo donde es posible filtrar búsquedas por ubicación, categorías y periodos (desde 2004 a la fecha), permitiendo segmentar el contenido para audiencias específicas.',
+          '<strong>Tendencias Actuales:</strong> Una función vital para la cobertura de última hora, lo que permite al periodista crear noticias de interés en tiempo real.',
+        ],
+      },
+      {
+        tipo: 'subtitulo',
+        texto: 'Google Gemini: Eficiencia y Verificación con Inteligencia Artificial',
+      },
+      {
+        tipo: 'parrafo',
+        texto: 'Complementando el análisis de tendencias, la capacitación introdujo el uso de Google Gemini como un aliado en la creación de contenidos. La IA no solo agiliza la búsqueda de información, sino que redefine la productividad editorial. Uno de los puntos más relevantes fue la capacidad de Gemini para:',
+      },
+      {
+        tipo: 'lista_numerada',
+        items: [
+          '<strong>Sintetizar información:</strong> Evita la navegación exhaustiva por múltiples sitios, ofreciendo enlaces de páginas específicas para sustentar la investigación.',
+          '<strong>Transparencia de fuentes:</strong> Gemini facilita la verificación al proporcionar las fuentes bibliográficas de los datos, un paso esencial para mantener la credibilidad periodística.',
+          '<strong>Optimización del tiempo:</strong> Al reducir la carga de tareas repetitivas, los comunicadores pueden enfocar su esfuerzo en el análisis crítico y la calidad narrativa, tomando en cuenta que en la redacción periodística la inmediatez es de mucha importancia.',
+        ],
+      },
+      {
+        tipo: 'subtitulo',
+        texto: 'Conclusión: Hacia un periodismo más estratégico y eficiente',
+      },
+      {
+        tipo: 'parrafo',
+        texto: 'El uso conjunto de estas herramientas permite a los medios diversificar su contenido y conectar de manera más efectiva con diferentes grupos sociales. El mundo periodístico está distribuido de distintas maneras debido a que los intereses del público son diversos, por eso se necesita ser eficientes y crear noticias con inmediatez. La capacidad de analizar datos en tiempo real con Trends, sumada a la potencia de organización y redacción de Gemini, posiciona a los profesionales de la comunicación en una ventaja estratégica para ofrecer noticias precisas, relevantes y oportunas.',
+      },
+    ],
+  };
+
+  const el = document.getElementById('capArticle');
+  if (!el) return;
+
+  let html = `
+    <div class="cap-hero">
+      <img src="${articulo.img}" alt="${articulo.titulo}" loading="lazy" onerror="this.style.display='none'" />
+      <div class="cap-hero-overlay">
+        <span class="card-cat"><i class="fas fa-robot"></i> Inteligencia Artificial</span>
+        <h2 class="cap-title">${articulo.titulo}</h2>
+        <div class="cap-meta">
+          <span><i class="fas fa-users"></i> ${articulo.autores}</span>
+          <span><i class="far fa-clock"></i> ${articulo.fecha}</span>
+        </div>
+      </div>
+    </div>
+    <div class="cap-body">`;
+
+  articulo.contenido.forEach(bloque => {
+    if (bloque.tipo === 'intro') {
+      html += `<p class="cap-intro">${bloque.texto}</p>`;
+    } else if (bloque.tipo === 'subtitulo') {
+      html += `<h3 class="cap-subtitle"><i class="fas fa-chevron-right"></i> ${bloque.texto}</h3>`;
+    } else if (bloque.tipo === 'parrafo') {
+      html += `<p class="cap-p">${bloque.texto}</p>`;
+    } else if (bloque.tipo === 'lista') {
+      html += `<ul class="cap-list">${bloque.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    } else if (bloque.tipo === 'lista_numerada') {
+      html += `<ol class="cap-list cap-list-num">${bloque.items.map(i => `<li>${i}</li>`).join('')}</ol>`;
+    }
+  });
+
+  html += `</div>`;
+  el.innerHTML = html;
+})();
 
 // ── SCROLL ANIMATIONS ──
 (function initScrollObserver() {
@@ -388,15 +483,20 @@ loadUserNews();
   publishBtn.addEventListener('click', () => {
     const title = document.getElementById('newTitle').value.trim();
     const desc = document.getElementById('newDesc').value.trim();
+    const section = document.getElementById('newSection').value;
     const imgEl = preview.querySelector('img');
 
+    if (!section) { showToast('⚠️ Selecciona una sección'); return; }
     if (!title || !desc) { showToast('⚠️ Completa el título y descripción'); return; }
+
+    const sectionLabels = { quetzaltenango: 'Quetzaltenango', farandula: 'Farándula', deportes: 'Deportes' };
 
     const item = {
       title, desc,
       img: imgEl ? imgEl.src : null,
-      cat: 'Ciudadano',
+      cat: sectionLabels[section] || 'Ciudadano',
       date: formatDate(),
+      section,
     };
 
     // Save to localStorage
@@ -404,9 +504,10 @@ loadUserNews();
     saved.unshift(item);
     localStorage.setItem('xela_news', JSON.stringify(saved));
 
-    // Add card to grid
+    // Add card to correct grid
+    const gridId = section === 'quetzaltenango' ? 'xelaGrid' : section === 'farandula' ? 'farandulaGrid' : 'deportesGrid';
     const card = buildCard({ ...item, icon: 'fa-user-edit' });
-    const grid = document.getElementById('xelaGrid');
+    const grid = document.getElementById(gridId);
     card.style.transitionDelay = '0s';
     grid.prepend(card);
     setTimeout(() => card.classList.add('visible'), 50);
@@ -414,13 +515,14 @@ loadUserNews();
     // Reset form
     document.getElementById('newTitle').value = '';
     document.getElementById('newDesc').value = '';
+    document.getElementById('newSection').value = '';
     imageInput.value = '';
     preview.innerHTML = '';
     modal.classList.remove('open');
-    showToast('✅ ¡Noticia publicada con éxito!');
+    showToast(`✅ ¡Noticia publicada en ${sectionLabels[section]}!`);
 
-    // Scroll to grid
-    document.getElementById('quetzaltenango').scrollIntoView({ behavior: 'smooth' });
+    // Scroll to section
+    document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
   });
 })();
 
